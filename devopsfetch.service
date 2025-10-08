@@ -1,0 +1,21 @@
+[Unit]
+Description=DevOpsFetch Monitoring Service
+After=network.target
+
+[Service]
+# Use absolute path to your venv Python (optional but safer)
+# ExecStart=/mnt/c/Users/Admin/Desktop/my_devopsfetch/venv/bin/python /mnt/c/Users/Admin/Desktop/my_devopsfetch/devopsfetch.py --monitor
+ExecStart=/usr/bin/python3 /mnt/c/Users/Admin/Desktop/my_devopsfetch/devopsfetch.py --monitor
+
+WorkingDirectory=/mnt/c/Users/Admin/Desktop/my_devopsfetch
+StandardOutput=append:/mnt/c/Users/Admin/Desktop/my_devopsfetch/logs/devopsfetch.log
+StandardError=append:/mnt/c/Users/Admin/Desktop/my_devopsfetch/logs/devopsfetch.log
+Restart=always
+User=root
+Environment=PYTHONPATH=/mnt/c/Users/Admin/Desktop/my_devopsfetch
+
+[Install]
+WantedBy=multi-user.target
+
+
+
